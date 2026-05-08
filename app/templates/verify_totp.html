@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Verify TOTP - MFA System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0"><i class="bi bi-key"></i> Two-Factor Authentication</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-center">
+                    <i class="bi bi-phone" style="font-size: 3rem;"></i>
+                </p>
+                <p class="text-center">
+                    Open your authenticator app and enter the 6-digit code
+                </p>
+
+                <form method="POST" action="{{ url_for('auth.verify_totp_route') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="mb-3">
+                        <label for="totp_code" class="form-label">TOTP Code</label>
+                        <input type="text" class="form-control form-control-lg text-center" 
+                               id="totp_code" name="totp_code" 
+                               required pattern="[0-9]{6}" 
+                               maxlength="6" 
+                               placeholder="000000"
+                               autofocus
+                               style="letter-spacing: 0.5rem; font-size: 1.5rem;">
+                        <div class="form-text text-center">Enter the 6-digit code</div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="bi bi-check-circle"></i> Verify & Login
+                        </button>
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to Login
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-3">
+            <i class="bi bi-info-circle"></i>
+            <strong>Tip:</strong> TOTP codes refresh every 30 seconds. 
+            If the code doesn't work, wait for a new code to appear.
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Auto-submit form when 6 digits are entered
+document.getElementById('totp_code').addEventListener('input', function(e) {
+    if (this.value.length === 6) {
+        this.form.submit();
+    }
+});
+</script>
+{% endblock %}

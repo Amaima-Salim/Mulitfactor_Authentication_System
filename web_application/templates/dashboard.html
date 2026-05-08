@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - MFA System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2><i class="bi bi-speedometer2"></i> Welcome, {{ current_user.username }}!</h2>
+        <p class="text-muted">You have successfully logged in with two-factor authentication.</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-header"><i class="bi bi-shield-check"></i> Security Status</div>
+            <div class="card-body">
+                <h5 class="card-title">MFA Enabled</h5>
+                <p class="card-text">Your account is protected with two-factor authentication.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header"><i class="bi bi-person-check"></i> Account Active</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ current_user.email }}</h5>
+                <p class="card-text">Member since: {{ current_user.created_at.strftime('%Y-%m-%d') }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-header"><i class="bi bi-clock-history"></i> Last Login</div>
+            <div class="card-body">
+                <h5 class="card-title">
+                    {% if current_user.last_login %}
+                        {{ current_user.last_login.strftime('%Y-%m-%d %H:%M') }}
+                    {% else %}
+                        First time login
+                    {% endif %}
+                </h5>
+                <p class="card-text">Login attempts: {{ current_user.login_attempts }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <i class="bi bi-list-check"></i> Recent Login Activity
+            </div>
+            <div class="card-body">
+                {% if recent_logins %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Date & Time</th>
+                                    <th>Status</th>
+                                    <th>IP Address</th>
+                                    <th>Device</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for log in recent_logins %}
+                                <tr>
+                                    <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                                    <td>
+                                        {% if log.status == 'success' %}
+                                            <span class="badge bg-success">Success</span>
+                                        {% elif log.status == 'failed_password' %}
+                                            <span class="badge bg-danger">Failed - Password</span>
+                                        {% else %}
+                                            <span class="badge bg-warning">Failed - TOTP</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ log.ip_address }}</td>
+                                    <td>{{ log.user_agent[:50] }}...</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">No login history available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <i class="bi bi-info-circle"></i> Security Information
+            </div>
+            <div class="card-body">
+                <h5>How MFA Protects Your Account:</h5>
+                <ul>
+                    <li><strong>Password Protection:</strong> Your password is hashed using bcrypt with salt</li>
+                    <li><strong>TOTP Verification:</strong> Time-based codes change every 30 seconds</li>
+                    <li><strong>Defense-in-Depth:</strong> Both factors required for access</li>
+                    <li><strong>Login Monitoring:</strong> All login attempts are logged</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

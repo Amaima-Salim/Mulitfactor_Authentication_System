@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Setup MFA - MFA System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="bi bi-shield-check"></i> Setup Multi-Factor Authentication</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <strong>Important:</strong> Save your secret key in a safe place. 
+                    You'll need it if you lose access to your authenticator app.
+                </div>
+
+                <h5>Step 1: Install an Authenticator App</h5>
+                <p>Download one of these apps on your smartphone:</p>
+                <ul>
+                    <li>Google Authenticator (iOS/Android)</li>
+                    <li>Microsoft Authenticator (iOS/Android)</li>
+                    <li>Authy (iOS/Android/Desktop)</li>
+                </ul>
+
+                <hr>
+
+                <h5>Step 2: Scan the QR Code</h5>
+                <div class="text-center my-4">
+                    <img src="{{ qr_code }}" alt="QR Code" class="img-fluid border p-3" 
+                         style="max-width: 300px;">
+                </div>
+
+                <hr>
+
+                <h5>Step 3: Manual Entry (Alternative)</h5>
+                <p>If you can't scan the QR code, enter this secret manually:</p>
+                <div class="alert alert-secondary">
+                    <strong>Account:</strong> {{ username }}<br>
+                    <strong>Secret Key:</strong> <code>{{ secret }}</code>
+                </div>
+
+                <hr>
+
+                <div class="d-grid">
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-success btn-lg">
+                        <i class="bi bi-check-circle"></i> Continue to Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

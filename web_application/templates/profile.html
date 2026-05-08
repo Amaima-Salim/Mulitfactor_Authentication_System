@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - MFA System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-person-circle"></i> User Profile</h4>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-4 text-end">
+                        <strong>Username:</strong>
+                    </div>
+                    <div class="col-md-8">
+                        {{ current_user.username }}
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4 text-end">
+                        <strong>Email:</strong>
+                    </div>
+                    <div class="col-md-8">
+                        {{ current_user.email }}
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4 text-end">
+                        <strong>MFA Status:</strong>
+                    </div>
+                    <div class="col-md-8">
+                        {% if current_user.is_mfa_enabled %}
+                            <span class="badge bg-success">
+                                <i class="bi bi-shield-check"></i> Enabled
+                            </span>
+                        {% else %}
+                            <span class="badge bg-danger">
+                                <i class="bi bi-shield-x"></i> Disabled
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4 text-end">
+                        <strong>Account Created:</strong>
+                    </div>
+                    <div class="col-md-8">
+                        {{ current_user.created_at.strftime('%B %d, %Y at %H:%M') }}
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4 text-end">
+                        <strong>Last Login:</strong>
+                    </div>
+                    <div class="col-md-8">
+                        {% if current_user.last_login %}
+                            {{ current_user.last_login.strftime('%B %d, %Y at %H:%M') }}
+                        {% else %}
+                            <span class="text-muted">This is your first login</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary">
+                        <i class="bi bi-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
